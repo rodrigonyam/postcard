@@ -1,0 +1,264 @@
+/* General body styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Blog post card styling */
+.blog-post-card {
+    background: white;
+    border-radius: 16px;
+    width: 400px;
+    max-width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeIn 0.6s ease-in;
+}
+
+.blog-post-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Post image styling */
+.post-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 4px solid #3498db;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.blog-post-card:hover .post-img {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+/* Post content styling */
+.post-content {
+    padding: 24px;
+}
+
+/* Post title styling */
+.post-title {
+    color: #2c3e50;
+    margin: 16px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    position: relative;
+    display: inline-block;
+}
+
+.post-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    border-radius: 2px;
+}
+
+/* Post excerpt styling */
+.post-excerpt {
+    color: #555555;
+    margin: 24px 16px 16px;
+    line-height: 1.8;
+    font-size: 15px;
+    text-align: justify;
+    opacity: 0.9;
+}
+
+/* Read more button styling */
+.read-more {
+    color: #ffffff;
+    background: linear-gradient(135deg, #3498db, #2ecc71);
+    margin: 20px;
+    padding: 14px 32px;
+    border-radius: 25px;
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.read-more::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: left 0.5s ease;
+}
+
+.read-more:hover::before {
+    left: 100%;
+}
+
+/* Read more button hover effect */
+.read-more:hover {
+    background: linear-gradient(135deg, #2980b9, #27ae60);
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+}
+
+.read-more:active {
+    transform: scale(0.98);
+}
+
+/* Like button styling */
+.like-btn {
+    background: none;
+    border: 2px solid #e74c3c;
+    color: #e74c3c;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 10px;
+    display: inline-block;
+}
+
+.like-btn:hover {
+    background-color: #ffe5e5;
+    transform: scale(1.05);
+}
+
+.like-btn.liked {
+    background-color: #e74c3c;
+    color: white;
+    animation: heartBeat 0.5s ease;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    50% { transform: scale(1.1); }
+    75% { transform: scale(1.15); }
+}
+
+/* Floating hearts animation */
+.floating-heart {
+    position: absolute;
+    font-size: 24px;
+    animation: floatUp 2s ease-out forwards;
+    pointer-events: none;
+    z-index: 100;
+}
+
+@keyframes floatUp {
+    0% {
+        bottom: 50%;
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        bottom: 100%;
+        opacity: 0;
+        transform: translateY(-100px) scale(1.5);
+    }
+}
+
+/* Confetti animation */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: 0;
+    animation: fall 2s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    0% {
+        top: 0;
+        opacity: 1;
+        transform: rotate(0deg);
+    }
+    100% {
+        top: 100%;
+        opacity: 0;
+        transform: rotate(360deg);
+    }
+}
+
+/* Surprise effect */
+.surprise {
+    animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(-10px) rotate(-5deg); }
+    75% { transform: translateX(10px) rotate(5deg); }
+}
+
+/* View counter styling */
+.view-counter {
+    font-size: 14px;
+    color: #7f8c8d;
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+/* Scroll progress bar */
+.scroll-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+/* Pulse animation for button */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Image transition effect */
+.post-img {
+    transition: opacity 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Card position relative for floating elements */
+.blog-post-card {
+    position: relative;
+}
